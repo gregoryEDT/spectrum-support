@@ -2,7 +2,7 @@
   "name": "spectrum-support",
   "displayName": "Spectrum Support",
   "description": "Syntax highlighting for Spectrum",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "EDT",
   "repository": {
     "type": "git",
