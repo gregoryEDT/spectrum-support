@@ -1,0 +1,69 @@
+{
+  "name": "spectrum-support",
+  "displayName": "Spectrum Support",
+  "description": "Syntax highlighting for Spectrum",
+  "version": "0.0.1",
+  "publisher": "EDT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gregoryEDT/spectrum-support"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./" 
+    },
+  "categories": [
+    "Programming Languages"
+  ],
+"activationEvents": [
+    "onLanguage:spectrum"
+],
+"main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "spectrum",
+        "aliases": [
+          "Spectrum",
+          "spectrum"
+        ],
+        "extensions": [
+          ".sp",
+          ".spec"
+        ]
+      }
+    ],
+    "themes": [
+    {
+      "label": "Spectrum VS2019 Dark",
+      "uiTheme": "vs-dark",
+      "path": "./themes/vs2019_dark.json"
+    }
+  ],
+    "grammars": [
+      {
+        "language": "spectrum",
+        "scopeName": "source.spectrum",
+        "path": "./spectrum.tmLanguage.json"
+      }
+    ],
+    "commands": [
+        {
+            "command": "spectrum.runParser",
+            "title": "Spectrum: Run Parser on Current File",
+            "category": "Spectrum"
+        }
+    ],
+    "keybindings": [
+        {
+            "command": "spectrum.runParser",
+            "key": "f7",
+            "when": "editorLangId == spectrum"
+        }
+    ]
+  }
+}

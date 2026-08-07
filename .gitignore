@@ -1,0 +1,17 @@
+bin/
+# Dependencies
+node_modules/
+# Build outputs
+*.vsix
+out/
+dist/
+
+# Local VS Code configurations
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Logs and system files
+*.log
+.DS_Store
