@@ -2,7 +2,8 @@
   "name": "spectrum-support",
   "displayName": "Spectrum Support",
   "description": "Syntax highlighting for Spectrum",
-  "version": "0.0.2",
+  "version": "0.0.14",
+  "license": "MIT",
   "publisher": "EDT",
   "repository": {
     "type": "git",
@@ -14,15 +15,15 @@
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./" 
-    },
+    "watch": "tsc -watch -p ./"
+  },
   "categories": [
     "Programming Languages"
   ],
-"activationEvents": [
-    "onLanguage:spectrum"
-],
-"main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
   "contributes": {
     "languages": [
       {
@@ -34,16 +35,17 @@
         "extensions": [
           ".sp",
           ".spec"
-        ]
+        ],
+        "configuration": "./language-configuration.json"
       }
     ],
     "themes": [
-    {
-      "label": "Spectrum VS2019 Dark",
-      "uiTheme": "vs-dark",
-      "path": "./themes/vs2019_dark.json"
-    }
-  ],
+      {
+        "label": "Spectrum VS2019 Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/vs2019_dark.json"
+      }
+    ],
     "grammars": [
       {
         "language": "spectrum",
@@ -52,18 +54,23 @@
       }
     ],
     "commands": [
-        {
-            "command": "spectrum.runParser",
-            "title": "Spectrum: Run Parser on Current File",
-            "category": "Spectrum"
-        }
+      {
+        "command": "spectrum.runParser",
+        "title": "Spectrum: Run Parser on Current File",
+        "category": "Spectrum"
+      }
     ],
     "keybindings": [
-        {
-            "command": "spectrum.runParser",
-            "key": "f7",
-            "when": "editorLangId == spectrum"
-        }
+      {
+        "command": "spectrum.runParser",
+        "key": "f7",
+        "when": "editorLangId == spectrum"
+      }
+    ],
+    "files": [
+      "out",
+      "language-configuration.json",
+      "LICENSE.md"
     ]
   }
 }
